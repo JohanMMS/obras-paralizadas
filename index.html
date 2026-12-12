@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obras públicas paralizadas y ejecución de la inversión pública: modelo de Dinámica de Sistemas</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d2327;--mut:#5b666d;--card:#fff;--line:#d9ded8;--acc:#0f6b5c;--c1:#1d2327;--c2:#c0392b;--c3:#0f6b5c;--c4:#b7791f;--c5:#6b46c1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--fg:#e8ece9;--mut:#9aa6ab;--card:#1c2124;--line:#2f373b;--acc:#4cc2ab;--c1:#e8ece9;--c2:#ff8a7a;--c3:#4cc2ab;--c4:#f0b84d;--c5:#b79cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181a;--fg:#e8ece9;--mut:#9aa6ab;--card:#1c2124;--line:#2f373b;--acc:#4cc2ab;--c1:#e8ece9;--c2:#ff8a7a;--c3:#4cc2ab;--c4:#f0b84d;--c5:#b79cff;color-scheme:dark}
+html{scroll-padding-top:60px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Georgia,"Times New Roman",serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;overflow-x:auto;white-space:nowrap;font:13px system-ui,sans-serif;z-index:11}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:12}
+nav a{color:var(--mut);text-decoration:none;margin-right:14px}nav a:hover{color:var(--acc)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font:600 1.35rem system-ui,sans-serif;margin:2.2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}h3{font:600 1rem system-ui,sans-serif;margin:1.4em 0 .3em}
+.sub{color:var(--mut);font:14px system-ui,sans-serif}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+svg{max-width:100%;height:auto}svg text{fill:var(--fg);font:12px system-ui,sans-serif}.stk{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.ln{stroke:var(--fg);stroke-width:1.6;fill:none}.dsh{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:4 3}.vl{fill:var(--fg)}.sg{font-weight:700;fill:var(--acc)!important}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;font:14px system-ui,sans-serif;align-items:center;margin:8px 0}.ctl label{display:flex;flex-direction:column;gap:2px}select,input{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font:13px system-ui,sans-serif;margin:6px 0}.lg i{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;text-decoration:none;font:600 14px system-ui,sans-serif}
+.video-frame{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px dashed var(--line);border-radius:8px;overflow:hidden}
+.video-frame iframe,.video-frame video{width:100%;height:100%;border:0}
+
+ul{padding-left:1.2em}li{margin:.2em 0}small{color:var(--mut)}
+
+.locked nav,.locked main{display:none}#auth{display:none}.locked #auth{display:flex}
+#auth{position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:16px;background:var(--bg);font-family:system-ui,sans-serif}
+#auth .card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+#auth h2{border:0;margin:0 0 4px;padding:0;font-size:1.2rem}#auth p{margin:.2em 0 .8em;color:var(--mut);font-size:14px}
+#auth label{display:block;font-size:13px;margin:10px 0 3px}#auth input{width:100%;box-sizing:border-box;padding:9px}
+#auth .tabs{display:flex;gap:6px;margin:12px 0}#auth .tabs button{flex:1;padding:7px;border:1px solid var(--line);background:none;color:var(--fg);border-radius:8px;cursor:pointer;font:inherit}
+#auth .tabs button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+#auth .go{width:100%;margin-top:14px;padding:10px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);font:600 15px system-ui,sans-serif;cursor:pointer}
+#msg{color:#c0392b;font-size:13px;min-height:1.2em;margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #msg{color:#ff8a7a}}
+#out{float:right;margin-right:0;cursor:pointer}
+</style>
+</head>
+<body class="locked">
+<div id="auth" role="dialog" aria-modal="true" aria-labelledby="at"><div class="card">
+<h2 id="at">Acceso al informe</h2>
+<p>Modelo de Dinámica de Sistemas: obras públicas paralizadas. Inicia sesión para ver el contenido.</p>
+<div class="tabs"><button type="button" id="tl" class="on">Iniciar sesión</button><button type="button" id="tr">Crear cuenta</button></div>
+<label for="u">Usuario</label><input id="u" autocomplete="username" autocapitalize="none">
+<label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password">
+<div id="rw" style="display:none"><label for="p2">Repite la contraseña</label><input id="p2" type="password" autocomplete="new-password"></div>
+<div id="msg" role="alert"></div>
+<button type="button" class="go" id="go">Ingresar</button>
+<p style="margin-top:14px;font-size:12px">Cuenta de prueba para revisión: usuario <b>invitado</b>, contraseña <b>DSS2026</b></p>
+</div></div>
+<nav><a href="#caso">1. Caso</a><a href="#variables">2. Variables</a><a href="#diagramas">3. Diagramas</a><a href="#ecuaciones">4. Ecuaciones</a><a href="#parametros">5. Parámetros</a><a href="#video">6. Video</a><a href="#resultados">7. Resultados</a><a href="#refs">Fuentes</a><a id="out" role="button" tabindex="0">Salir</a></nav>
+<main>
+<p class="sub">Trabajo final · Modelamiento y simulación mediante Dinámica de Sistemas (metodología de Forrester, Vensim)</p>
+<h1>Obras públicas paralizadas y ejecución de la inversión pública en el Perú</h1>
+<p class="sub">Trabajo final · Ingeniería de Sistemas, UNTELS</p>
+
+<h2 id="caso">1. Descripción del caso y de la problemática</h2>
+<p>En el Perú, una parte importante de la inversión pública queda detenida antes de concluir. Según la Contraloría General de la República, a junio de 2026 había <b>2,262 obras paralizadas</b>, con una inversión acumulada cercana a S/ 62 mil millones y un saldo pendiente de ejecutar de S/ 27,548 millones. El 68 % está a cargo de gobiernos locales (1,543 obras) y el 65 % se detuvo con más de 50 % de avance físico.</p>
+<p>Cada obra detenida inmoviliza presupuesto, deteriora lo ya construido, retrasa servicios (salud, agua, vías, educación) y reduce la capacidad de ejecución de las entidades, que deben reordenar presupuesto para atender emergencias o controversias contractuales. Las causas más frecuentes reportadas a setiembre de 2025 fueron incumplimientos contractuales (26.4 %) y falta de recursos financieros (20.8 %).</p>
+<div class="box"><b>Pregunta de modelamiento:</b> ¿cómo evoluciona en 5 años (60 meses) el stock de obras paralizadas y la inversión inmovilizada, y qué palanca (financiamiento, prevención o reactivación) tiene mayor efecto?</div>
+<p><b>Hipótesis dinámica:</b> la parálisis se retroalimenta: más obras paralizadas inmovilizan presupuesto, baja el financiamiento disponible para las demás y eso aumenta nuevas paralizaciones (lazo reforzante). La reactivación y la culminación de obras actúan como lazos de balance.</p>
+<h3>Datos de referencia (Contraloría)</h3>
+<div class="scroll"><table><tr><th>Corte</th><th>Obras paralizadas</th><th>Monto</th></tr>
+<tr><td>Setiembre 2025</td><td>2,215</td><td>S/ 42,362 M comprometidos</td></tr>
+<tr><td>Diciembre 2025</td><td>2,416</td><td>S/ 67,139 M (costo actualizado)</td></tr>
+<tr><td>Marzo 2026</td><td>2,241</td><td>—</td></tr>
+<tr><td>Junio 2026</td><td>2,262</td><td>S/ 62 mil M acumulado; saldo S/ 27,548 M</td></tr></table></div>
+<p><small>Las cifras varían entre cortes porque la Contraloría y el MEF actualizan los costos de las obras. El número de obras se mantiene alrededor de 2,200–2,400, lo que se usa como referencia de “casi equilibrio” para la línea base.</small></p>
+
+<h2 id="variables">2. Variables y relaciones</h2>
+<div class="scroll"><table>
+<tr><th>Variable</th><th>Tipo</th><th>Unidad</th><th>Descripción</th></tr>
+<tr><td>Obras en ejecución (E)</td><td>Nivel</td><td>obras</td><td>Obras activas</td></tr>
+<tr><td>Obras paralizadas (P)</td><td>Nivel</td><td>obras</td><td>Obras detenidas reportadas por Contraloría</td></tr>
+<tr><td>Obras concluidas (C)</td><td>Nivel</td><td>obras</td><td>Acumulado de obras terminadas</td></tr>
+<tr><td>Inversión ejecutada (IE)</td><td>Nivel</td><td>S/ millones</td><td>Gasto acumulado en obras activas</td></tr>
+<tr><td>Inicio de obras (I)</td><td>Flujo</td><td>obras/mes</td><td>Nuevas obras que arrancan</td></tr>
+<tr><td>Paralización (Z)</td><td>Flujo</td><td>obras/mes</td><td>Obras activas que se detienen</td></tr>
+<tr><td>Reanudación (R)</td><td>Flujo</td><td>obras/mes</td><td>Obras paralizadas que se reactivan</td></tr>
+<tr><td>Culminación (Cf)</td><td>Flujo</td><td>obras/mes</td><td>Obras activas que se terminan</td></tr>
+<tr><td>Gasto mensual (G)</td><td>Flujo</td><td>S/ M/mes</td><td>Inversión ejecutada por mes</td></tr>
+<tr><td>Financiamiento disponible (FD)</td><td>Auxiliar</td><td>fracción 0–1</td><td>Proporción del presupuesto requerido que realmente está disponible</td></tr>
+<tr><td>Inversión inmovilizada (S)</td><td>Auxiliar</td><td>S/ millones</td><td>Saldo pendiente de las obras paralizadas</td></tr>
+<tr><td>Tasas y parámetros</td><td>Constantes</td><td>—</td><td>Ver sección 5</td></tr></table></div>
+<h3>Relaciones principales</h3>
+<ul>
+<li><b>R1 (reforzante, “trampa de la parálisis”):</b> más obras paralizadas → menor financiamiento disponible → más paralización → más obras paralizadas.</li>
+<li><b>B1 (balance, reactivación):</b> más obras paralizadas → más reanudaciones → menos obras paralizadas.</li>
+<li><b>B2 (balance, culminación):</b> más obras en ejecución → más culminaciones → menos obras en ejecución.</li>
+<li>Las reanudaciones devuelven obras al stock de ejecución, y la inversión inmovilizada es proporcional a las obras paralizadas.</li></ul>
+
+<h2 id="diagramas">3. Diagrama causal y diagrama de Forrester</h2>
+<h3>Diagrama causal</h3>
+<svg viewBox="0 0 640 310" role="img" aria-label="Diagrama causal">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" class="ln">
+<rect class="stk" x="50" y="42" width="120" height="36" rx="8"/><rect class="stk" x="260" y="42" width="120" height="36" rx="8"/><rect class="stk" x="470" y="42" width="120" height="36" rx="8"/><rect class="stk" x="260" y="132" width="120" height="36" rx="8"/><rect class="stk" x="470" y="232" width="120" height="36" rx="8"/>
+<path d="M170,60H258" marker-end="url(#a)"/><path d="M380,60H468" marker-end="url(#a)"/><path d="M320,130V80" marker-end="url(#a)"/><path d="M485,80L382,138" marker-end="url(#a)"/>
+<path d="M570,80V230" marker-end="url(#a)"/><path d="M530,230V80" marker-end="url(#a)"/><path d="M468,250L120,80" marker-end="url(#a)"/></g>
+<text x="110" y="64" text-anchor="middle">Obras en ejecución</text><text x="320" y="64" text-anchor="middle">Paralización</text><text x="530" y="64" text-anchor="middle">Obras paralizadas</text><text x="320" y="154" text-anchor="middle">Financiamiento disp.</text><text x="530" y="254" text-anchor="middle">Reanudación</text>
+<g class="sg"><text class="sg" x="214" y="52">+</text><text class="sg" x="424" y="52">+</text><text class="sg" x="328" y="108">−</text><text class="sg" x="420" y="104">−</text><text class="sg" x="578" y="160">+</text><text class="sg" x="514" y="160" text-anchor="end">−</text><text class="sg" x="280" y="190">+</text></g>
+<text class="sg" x="345" y="110" style="display:none">R1</text>
+<text x="360" y="200" style="font-weight:700;fill:var(--acc)">R1: parálisis que se alimenta</text><text x="360" y="218" style="font-weight:700;fill:var(--acc)">B1: reactivación (eje derecho)</text>
+<text x="20" y="298" style="fill:var(--mut)">Signo “+”: cambian en el mismo sentido; “−”: en sentido contrario. Cierre de R1: Z→P (+), P→FD (−), FD→Z (−).</text></svg>
+<h3>Diagrama de Forrester (niveles y flujos)</h3>
+<svg viewBox="0 0 640 330" role="img" aria-label="Diagrama de Forrester">
+<g class="ln"><path d="M48,70H180" marker-end="url(#a)" style="color:var(--fg)"/><path d="M300,70H480" marker-end="url(#a)" style="color:var(--fg)"/><path d="M215,100V230" marker-end="url(#a)" style="color:var(--fg)"/><path d="M265,230V100" marker-end="url(#a)" style="color:var(--fg)"/><path d="M420,260H480" marker-end="url(#a)" style="color:var(--fg)"/>
+<circle cx="32" cy="70" r="16" class="stk"/><circle cx="404" cy="260" r="16" class="stk"/></g>
+<rect class="stk" x="180" y="40" width="120" height="60"/><rect class="stk" x="180" y="230" width="120" height="60"/><rect class="stk" x="480" y="40" width="120" height="60"/><rect class="stk" x="480" y="230" width="120" height="60"/>
+<text x="240" y="75" text-anchor="middle">Obras en ejecución</text><text x="240" y="265" text-anchor="middle">Obras paralizadas</text><text x="540" y="75" text-anchor="middle">Obras concluidas</text><text x="540" y="258" text-anchor="middle">Inversión</text><text x="540" y="274" text-anchor="middle">ejecutada</text>
+<g class="vl"><path d="M-8,-7L8,7V-7L-8,7Z" transform="translate(110,70)"/><path d="M-8,-7L8,7V-7L-8,7Z" transform="translate(390,70)"/><path d="M-8,-7L8,7V-7L-8,7Z" transform="translate(215,165)"/><path d="M-8,-7L8,7V-7L-8,7Z" transform="translate(265,165)"/><path d="M-8,-7L8,7V-7L-8,7Z" transform="translate(450,260)"/></g>
+<text x="110" y="56" text-anchor="middle">Inicio obras</text><text x="390" y="56" text-anchor="middle">Culminación</text><text x="205" y="168" text-anchor="end">Paralización</text><text x="277" y="168">Reanudación</text><text x="450" y="286" text-anchor="middle">Gasto mensual</text>
+<g class="dsh"><path d="M75,165H198"/><path d="M180,250L120,185"/><path d="M400,165H284"/><path d="M390,150V82"/><path d="M300,60C380,20 440,230 438,252" style="stroke-opacity:.7"/></g>
+<text x="20" y="160">Financiamiento disp.</text><text x="402" y="170">Tasa reanudación</text><text x="396" y="135">Tasa culminación</text>
+<text x="20" y="316" style="fill:var(--mut)">Línea sólida: flujo de material (obras o dinero); punteada: información. Inversión inmovilizada = P × saldo medio.</text></svg>
+
+<h2 id="ecuaciones">4. Ecuaciones del modelo</h2>
+<p>Expresadas en sintaxis de Vensim (tiempo en meses). Los niveles se integran con el método de Euler y paso 0.25.</p>
+<pre>Obras en ejecución = INTEG(Inicio obras + Reanudación - Paralización - Culminación, 4500)
+Obras paralizadas  = INTEG(Paralización - Reanudación, 2262)
+Obras concluidas   = INTEG(Culminación, 0)
+Inversión ejecutada = INTEG(Gasto mensual, 0)
+
+Inicio obras = 135
+Paralización = Obras en ejecución * Tasa base paralización * (1 + Sensibilidad financiera * (1 - Financiamiento disponible))
+Reanudación  = Obras paralizadas * Tasa reanudación
+Culminación  = Obras en ejecución * Tasa culminación
+Gasto mensual = Obras en ejecución * Gasto medio por obra
+
+Financiamiento disponible = Financiamiento máximo * (1 - Peso parálisis * Obras paralizadas / (Obras en ejecución + Obras paralizadas))
+Inversión inmovilizada = Obras paralizadas * Saldo medio por obra
+
+Tasa base paralización = 0.0133 + STEP(Cambio pb, 12)
+Tasa reanudación       = 0.04 + STEP(Cambio rr, 12)
+Financiamiento máximo  = 0.9 + STEP(Cambio fd, 12)
+Sensibilidad financiera = 2 ; Peso parálisis = 0.5 ; Tasa culminación = 0.03
+Gasto medio por obra = 0.6 ; Saldo medio por obra = 12.18
+
+INITIAL TIME = 0 ; FINAL TIME = 60 ; TIME STEP = 0.25 ; Units: Month</pre>
+<p><b>Verificación:</b> (1) Dimensional: las tasas son 1/mes y los flujos obras/mes. (2) Conservación: Z sale de E y entra a P; R sale de P y entra a E; no se crean ni se pierden obras salvo por inicio (entrada) y culminación (salida). (3) Equilibrio inicial: con los valores base, I + R = Z + Cf ≈ 225 obras/mes, de modo que sin cambios de política E y P se mantienen casi constantes.</p>
+
+<h2 id="parametros">5. Parámetros, valores iniciales y condiciones de simulación</h2>
+<div class="scroll"><table><tr><th>Parámetro</th><th>Valor</th><th>Justificación</th></tr>
+<tr><td>Obras paralizadas iniciales</td><td>2,262</td><td>Dato Contraloría, junio 2026</td></tr>
+<tr><td>Saldo medio por obra</td><td>S/ 12.18 M</td><td>S/ 27,548 M ÷ 2,262 obras (dato)</td></tr>
+<tr><td>Obras en ejecución iniciales</td><td>4,500</td><td>Supuesto del modelo; ordena de magnitud a validar con Infobras/MEF</td></tr>
+<tr><td>Tasa de reanudación</td><td>0.04 /mes</td><td>Supuesto: una obra tarda ~25 meses en reactivarse</td></tr>
+<tr><td>Tasa de culminación</td><td>0.03 /mes</td><td>Supuesto: duración media ~33 meses</td></tr>
+<tr><td>Inicio de obras</td><td>135 /mes</td><td>Calibrado para que la línea base esté en casi equilibrio</td></tr>
+<tr><td>Tasa base de paralización</td><td>0.0133 /mes</td><td>Calibrada: con los demás valores, paralización efectiva ≈ 2 % mensual</td></tr>
+<tr><td>Financiamiento máximo</td><td>0.9</td><td>Supuesto: no toda la programación presupuestal está disponible</td></tr>
+<tr><td>Sensibilidad financiera / Peso parálisis</td><td>2 / 0.5</td><td>Supuestos del lazo R1 (la falta de recursos explica ~21 % de paralizaciones)</td></tr>
+<tr><td>Gasto medio por obra</td><td>S/ 0.6 M/mes</td><td>Supuesto</td></tr></table></div>
+<p>Condiciones de simulación: horizonte de 60 meses, paso 0.25, método de Euler. En el mes 12 se introduce la política de cada escenario mediante STEP. Los parámetros marcados como supuestos deben contrastarse con datos oficiales; por eso el informe incluye sliders para probar la sensibilidad.</p>
+
+<h2 id="video">6. Video de la construcción y ejecución en Vensim</h2>
+<div class="box">
+  <div id="vid" class="video-frame">
+    <p class="sub">El video de la simulación se mostrará aquí cuando se agregue su enlace.</p>
+  </div>
+  <p class="sub">Grabación de la construcción del diagrama, las ecuaciones, la configuración de la simulación y la comparación de escenarios en Vensim.</p>
+</div>
+
+<h2 id="resultados">7. Gráficos, interpretación y conclusiones</h2>
+<p>La simulación corre aquí mismo con las ecuaciones de la sección 4 (mismo Euler, paso 0.25), para que los resultados se puedan verificar y comparar con Vensim.</p>
+<div class="ctl"><label>Variable<select id="v"><option value="P">Obras paralizadas</option><option value="E">Obras en ejecución</option><option value="S">Inversión inmovilizada (S/ miles de millones)</option><option value="IE">Inversión ejecutada acumulada (S/ miles de millones)</option></select></label>
+<label>Reanudación (Personalizado): <output id="o1"></output><input id="s1" type="range" min="0.02" max="0.12" step="0.01" value="0.06"></label>
+<label>Tasa paralización: <output id="o2"></output><input id="s2" type="range" min="0.006" max="0.02" step="0.001" value="0.011"></label>
+<label>Financiamiento máx.: <output id="o3"></output><input id="s3" type="range" min="0.6" max="1" step="0.05" value="0.9"></label></div>
+<div class="lg" id="lg"></div>
+<svg id="ch" viewBox="0 0 640 300" role="img" aria-label="Gráfico de simulación"></svg>
+<div class="scroll"><table id="tb"></table></div>
+<h3>Interpretación</h3>
+<ul>
+<li><b>Línea base:</b> sin cambios, las obras paralizadas se mantienen cerca de su nivel actual; el problema es persistente, no se resuelve solo.</li>
+<li><b>Shock fiscal (financiamiento 0.9 → 0.7 desde el mes 12):</b> el lazo R1 amplifica el efecto: la parálisis crece y, con ella, la inversión inmovilizada.</li>
+<li><b>Reactivación (tasa de reanudación ×2):</b> reduce las obras paralizadas de forma sostenida y devuelve obras al stock en ejecución.</li>
+<li><b>Prevención (menor tasa base de paralización):</b> actúa en el origen y también reduce el stock; combinada con reactivación sería la estrategia más fuerte (pruébala con el escenario Personalizado).</li></ul>
+<h3>Conclusiones</h3>
+<ul>
+<li>La estructura del sistema explica por qué la parálisis persiste: existe un lazo reforzante entre obras detenidas y falta de financiamiento.</li>
+<li>Reactivar solo ayuda si el financiamiento no se deteriora; y prevenir nuevas paralizaciones (expedientes técnicos, gestión contractual) evita llenar el stock.</li>
+<li>Limitaciones: modelo agregado (no distingue nivel de gobierno ni tamaño de obra) y con varios parámetros supuestos. Mejoras: separar gobiernos locales/regionales/nacional, incluir causas (contractual, financiera) y calibrar con series históricas de Contraloría.</li></ul>
+
+<h2 id="refs">Fuentes</h2>
+<ul><li>Contraloría General de la República, informe de obras paralizadas a junio 2026, citado en Infobae (24/08/2026) y Gestión (agosto 2026).</li>
+<li>ComexPerú, obras paralizadas a setiembre de 2025 (Contraloría).</li>
+<li>La República (29/10/2026): 2,416 obras paralizadas al cierre de 2025, S/ 67,139 M.</li>
+<li>Panamericana (2026): 2,241 obras paralizadas a marzo de 2026.</li></ul>
+</main>
+<script>
+var VIDEO_URL="./1211.mp4"; // coloca 1211.mp4 en la misma carpeta que index.html
+(function(){
+  var d=document.getElementById("vid");
+  if(!VIDEO_URL) return;
+  var url=VIDEO_URL.trim();
+  var isDirectVideo=/\\.(mp4|webm|ogg)(\\?.*)?$/i.test(url);
+  if(isDirectVideo){
+    d.innerHTML='<video controls playsinline preload="metadata"><source src="'+url.replace(/"/g,'&quot;')+'"></video>';
+  }else{
+    d.innerHTML='<iframe src="'+url.replace(/"/g,'&quot;')+'" title="Video de la simulación en Vensim" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  }
+})();
+var BASE={pb:0.0133,rr:0.04,fd:0.9};
+var SC=[{n:"Línea base",c:"--c1",d:"",p:BASE},{n:"Shock fiscal",c:"--c2",d:"6 4",p:{pb:0.0133,rr:0.04,fd:0.7}},{n:"Reactivación",c:"--c3",d:"2 3",p:{pb:0.0133,rr:0.08,fd:0.9}},{n:"Prevención",c:"--c4",d:"10 3 2 3",p:{pb:0.0093,rr:0.04,fd:0.9}},{n:"Personalizado",c:"--c5",d:"1 0",p:null}];
+function sim(q){var dt=0.25,E=4500,P=2262,C=0,IE=0,out=[];for(var i=0;i<=240;i++){var t=i*dt,p=t>=12?q:BASE,r=P/(E+P),FD=p.fd*(1-0.5*r),Z=E*p.pb*(1+2*(1-FD)),R=P*p.rr,Cf=E*0.03,G=E*0.6;if(i%4==0)out.push({P:P,E:E,S:P*12.18/1000,IE:IE/1000});E+=dt*(135+R-Z-Cf);P+=dt*(Z-R);C+=dt*Cf;IE+=dt*G;}return out;}
+var LBL={P:"obras",E:"obras",S:"S/ miles de millones",IE:"S/ miles de millones"};
+function draw(){var v=document.getElementById("v").value,s1=+document.getElementById("s1").value,s2=+document.getElementById("s2").value,s3=+document.getElementById("s3").value;
+document.getElementById("o1").textContent=s1;document.getElementById("o2").textContent=s2;document.getElementById("o3").textContent=s3;
+SC[4].p={pb:s2,rr:s1,fd:s3};var R=SC.map(function(s){return sim(s.p).map(function(o){return o[v];});});
+var all=[].concat.apply([],R),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*0.08||1;mn-=pad;mx+=pad;
+var L=56,T=10,W=574,H=250;function X(i){return L+i/60*W}function Y(y){return T+(mx-y)/(mx-mn)*H}
+var g="";for(var k=0;k<=4;k++){var yv=mn+(mx-mn)*k/4;g+='<line x1="'+L+'" x2="'+(L+W)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end">'+(v=="P"||v=="E"?Math.round(yv):yv.toFixed(1))+'</text>';}
+for(var m=0;m<=60;m+=12)g+='<text x="'+X(m)+'" y="278" text-anchor="middle">'+m+'</text>';
+g+='<text x="'+(L+W/2)+'" y="296" text-anchor="middle" style="fill:var(--mut)">Tiempo (meses) · '+LBL[v]+'</text><line x1="'+X(12)+'" x2="'+X(12)+'" y1="'+T+'" y2="'+(T+H)+'" stroke="var(--mut)" stroke-dasharray="3 3"/>';
+R.forEach(function(a,j){g+='<polyline fill="none" stroke="var('+SC[j].c+')" stroke-width="2.2" stroke-dasharray="'+SC[j].d+'" points="'+a.map(function(y,i){return X(i)+","+Y(y)}).join(" ")+'"/>';});
+document.getElementById("ch").innerHTML=g;
+document.getElementById("lg").innerHTML=SC.map(function(s){return '<span><i style="border-color:var('+s.c+');border-top-style:'+(s.d?"dashed":"solid")+'"></i>'+s.n+'</span>';}).join("")+'<span>Línea punteada vertical: mes 12 (inicio de política)</span>';
+var f=v=="P"||v=="E"?function(x){return Math.round(x).toLocaleString("es-PE")}:function(x){return x.toFixed(1)};
+document.getElementById("tb").innerHTML='<tr><th>Escenario</th><th>Mes 0</th><th>Mes 12</th><th>Mes 36</th><th>Mes 60</th></tr>'+R.map(function(a,j){return '<tr><td>'+SC[j].n+'</td><td>'+f(a[0])+'</td><td>'+f(a[12])+'</td><td>'+f(a[36])+'</td><td>'+f(a[60])+'</td></tr>';}).join("");}
+["v","s1","s2","s3"].forEach(function(id){document.getElementById(id).addEventListener("input",draw);});draw();
+</script>
+
+<script>
+(function(){
+var KEY="dss_users",SES="dss_session",memU=null,memS=null,fails=0,lockUntil=0,mode="in";
+function $(i){return document.getElementById(i)}
+function getU(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):{}}catch(e){return memU||{}}}
+function setU(u){memU=u;try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}}
+function getS(){try{return sessionStorage.getItem(SES)}catch(e){return memS}}
+function setS(v){memS=v;try{v?sessionStorage.setItem(SES,v):sessionStorage.removeItem(SES)}catch(e){}}
+function rnd(){var a=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a)}else{for(var i=0;i<8;i++)a[i]=Math.floor(Math.random()*256)}return Array.from(a).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function hash(salt,pw){
+  if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+  var h=5381,t=salt+pw;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0}return "f"+h;
+}
+async function seed(){var u=getU();if(!u.invitado){var s=rnd();u.invitado={salt:s,hash:await hash(s,"DSS2026")};setU(u)}}
+function msg(t){$("msg").textContent=t||""}
+function show(){document.body.classList.add("locked");$("u").focus()}
+function open(){document.body.classList.remove("locked");window.scrollTo(0,0)}
+function setMode(m){mode=m;$("tl").className=m=="in"?"on":"";$("tr").className=m=="up"?"on":"";$("rw").style.display=m=="up"?"block":"none";$("go").textContent=m=="in"?"Ingresar":"Crear cuenta y entrar";$("p").autocomplete=m=="in"?"current-password":"new-password";msg("")}
+async function submit(){
+  var name=$("u").value.trim().toLowerCase(),pw=$("p").value,u=getU();
+  if(Date.now()<lockUntil){msg("Demasiados intentos. Espera unos segundos.");return}
+  if(mode=="up"){
+    if(!/^[a-z0-9_.]{3,20}$/.test(name)){msg("Usuario: 3 a 20 caracteres (letras, números, punto o guion bajo).");return}
+    if(pw.length<6){msg("La contraseña debe tener al menos 6 caracteres.");return}
+    if(pw!==$("p2").value){msg("Las contraseñas no coinciden.");return}
+    if(u[name]){msg("Ese usuario ya existe.");return}
+    var s=rnd();u[name]={salt:s,hash:await hash(s,pw)};setU(u);setS(name);$("p").value=$("p2").value="";open();return;
+  }
+  var rec=u[name];
+  if(rec&&await hash(rec.salt,pw)===rec.hash){fails=0;setS(name);$("p").value="";msg("");open();return}
+  fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;msg("Demasiados intentos. Espera 30 segundos.")}else{msg("Usuario o contraseña incorrectos.")}
+}
+$("tl").onclick=function(){setMode("in")};$("tr").onclick=function(){setMode("up")};
+$("go").onclick=submit;
+["u","p","p2"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")submit()})});
+function out(){setS(null);$("u").value="";show()}
+$("out").onclick=out;$("out").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")out()});
+seed().then(function(){if(getS()&&getU()[getS()]){open()}else{show()}});
+})();
+</script>
+</body>
+</html>
